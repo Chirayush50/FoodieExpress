@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodieExpress | Food Delivery</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <h1 class="logo">FoodieExpress</h1>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#restaurants">Restaurants</a>
+            <a href="#foods">Food Menu</a>
+            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+            <a href="#order-history">My Orders</a>
+            <a href="#profile-section" id="profile-link" hidden>My Profile</a>
+            <a href="#admin-dashboard" id="admin-dashboard-link" hidden>Admin Dashboard</a>
+        </nav>
+
+        <div class="auth-nav">
+            <span id="auth-user-name" hidden></span>
+
+            <button class="login-btn" id="login-btn" type="button">
+                Login
+            </button>
+
+            <button id="logout-btn" type="button" hidden>
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- Authentication Section -->
+    <section id="auth-section" class="auth-section" hidden>
+
+        <div class="auth-container">
+
+            <div class="auth-tabs">
+                <button
+                    type="button"
+                    id="show-login-btn"
+                    class="auth-tab active">
+                    Login
+                </button>
+
+                <button
+                    type="button"
+                    id="show-register-btn"
+                    class="auth-tab">
+                    Register
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+
+                <h2>Welcome Back!</h2>
+                <p>Login to your FoodieExpress account.</p>
+
+                <label for="login-email">Email Address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="login-password">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" id="login-submit-btn">
+                    Login
+                </button>
+
+                <p id="login-message" role="status"></p>
+
+            </form>
+
+
+            <!-- Registration Form -->
+            <form id="register-form" hidden>
+
+                <h2>Create Account</h2>
+                <p>Join FoodieExpress today!</p>
+
+                <label for="register-name">Full Name</label>
+                <input
+                    type="text"
+                    id="register-name"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="register-email">Email Address</label>
+                <input
+                    type="email"
+                    id="register-email"
+                    placeholder="Enter your email"
+                    maxlength="150"
+                    required
+                >
+
+                <label for="register-password">Password</label>
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    maxlength="128"
+                    required
+                >
+
+                <label for="register-phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="register-phone"
+                    placeholder="Enter 10-digit phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                >
+
+                <label for="register-address">Delivery Address</label>
+                <textarea
+                    id="register-address"
+                    placeholder="Enter your address"
+                    maxlength="500"
+                    rows="3"
+                ></textarea>
+
+                <button type="submit" id="register-submit-btn">
+                    Create Account
+                </button>
+
+                <p id="register-message" role="status"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 12.23.6: CUSTOMER PROFILE SECTION -->
+    <section id="profile-section" class="profile-section" hidden>
+
+        <div class="profile-container">
+
+            <h2>My Profile</h2>
+
+            <p>Manage your FoodieExpress account information.</p>
+
+            <form id="profile-form">
+
+                <label for="profile-name">Full Name</label>
+                <input
+                    type="text"
+                    id="profile-name"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="profile-email">Email Address</label>
+                <input
+                    type="email"
+                    id="profile-email"
+                    placeholder="Your registered email"
+                    readonly
+                >
+
+                <label for="profile-phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="profile-phone"
+                    placeholder="Enter 10-digit phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                >
+
+                <label for="profile-address">Delivery Address</label>
+                <textarea
+                    id="profile-address"
+                    placeholder="Enter your delivery address"
+                    maxlength="500"
+                    rows="4"
+                ></textarea>
+
+                <button type="submit" id="profile-save-btn">
+                    Save Changes
+                </button>
+
+                <p id="profile-message" role="status"></p>
+
+            </form>
+
+
+            <!-- =====================================
+                 STEP 12.24.6: CHANGE PASSWORD FORM
+            ===================================== -->
+
+            <div class="change-password-container">
+
+                <h3>Change Password</h3>
+
+                <p>Update your account password securely.</p>
+
+                <form id="change-password-form">
+
+                    <label for="current-password">
+                        Current Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="current-password"
+                        placeholder="Enter current password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+
+                    <label for="new-password">
+                        New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="new-password"
+                        placeholder="Enter new password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+
+                    <label for="confirm-new-password">
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm-new-password"
+                        placeholder="Confirm new password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        id="change-password-btn">
+                        Change Password
+                    </button>
+
+                    <p id="password-message" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h2>Delicious Food, Delivered To Your Door</h2>
+
+            <p>
+                Discover your favourite meals and order
+                delicious food online.
+            </p>
+
+            <input
+                type="text"
+                id="food-search"
+                placeholder="Search your favourite food..."
+            >
+
+            <button>Explore Food</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Categories Section -->
+    <section class="categories">
+
+        <h2>Popular Categories</h2>
+
+        <div class="category-container">
+
+            <button class="category-card category-filter active"
+                data-category="all">
+                🍽️ All Foods
+            </button>
+
+            <button class="category-card category-filter"
+                data-category="1">
+                🍔 Burgers
+            </button>
+
+            <button class="category-card category-filter"
+                data-category="2">
+                🍕 Pizza
+            </button>
+
+            <button class="category-card category-filter"
+                data-category="3">
+                🍛 Indian foods
+            </button>
+
+
+            <button class="category-card category-filter"
+                data-category="4">
+                🥤 Drinks
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Food Section -->
+    <section class="foods" id="foods">
+
+        <div class="food-section-header">
+            <div>
+                <h2>Explore Our Menu</h2>
+                <p>Discover delicious meals prepared just for you.</p>
+            </div>
+        </div>
+
+        <div id="food-container">
+            Loading food items...
+        </div>
+
+    </section>
+
+
+    <!-- Restaurant Section -->
+    <section class="restaurants" id="restaurants">
+
+        <h2>Our Restaurants</h2>
+
+        <div id="restaurant-container">
+            Loading restaurants...
+        </div>
+
+    </section>
+
+
+    <!-- Cart Section -->
+    <section id="cart" class="cart">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cart-items">
+            <p>Your cart is currently empty.</p>
+        </div>
+
+        <div class="cart-summary">
+
+            <h3>
+                Total: ₹<span id="cart-total">0.00</span>
+            </h3>
+
+            <button id="checkout-btn" disabled>
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Checkout Section -->
+    <section id="checkout" class="checkout">
+
+        <h2>Checkout</h2>
+
+        <form id="checkout-form">
+
+            <label for="customer-name">Full Name</label>
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="customer-phone">Phone Number</label>
+            <input
+                type="tel"
+                id="customer-phone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <label for="delivery-address">Delivery Address</label>
+            <textarea
+                id="delivery-address"
+                placeholder="Enter your complete delivery address"
+                rows="4"
+                required
+            ></textarea>
+
+            <h3>
+                Order Total: ₹<span id="checkout-total">0.00</span>
+            </h3>
+
+            <button type="submit" id="place-order-btn">
+                Place Order
+            </button>
+
+        </form>
+
+        <p id="checkout-message"></p>
+
+    </section>
+
+
+    <!-- Order History Section -->
+    <section id="order-history" class="order-history">
+
+        <h2>My Order History</h2>
+
+        <div id="order-history-container">
+            <p>Loading your orders...</p>
+        </div>
+
+        <button id="refresh-orders-btn">
+            Refresh Orders
+        </button>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 FoodieExpress. All rights reserved.</p>
+
+    </footer>
+
+    <!-- =====================================
+     STEP 13.5: ADMIN DASHBOARD
+====================================== -->
+
+<section id="admin-dashboard" class="admin-dashboard" hidden>
+
+    <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <p>Welcome to FoodieExpress Administration Panel</p>
+    </div>
+
+<!-- =====================================
+     STEP 16.5: ADMIN FOOD MANAGEMENT
+===================================== -->
+
+<div class="admin-food-management">
+
+    <h2>Food Management</h2>
+    <p>Add and manage FoodieExpress menu items.</p>
+
+    <!-- Add / Edit Food Form -->
+    <form id="admin-food-form">
+
+        <input type="hidden" id="admin-food-id">
+
+        <div class="admin-form-group">
+            <label for="admin-food-name">Food Name</label>
+            <input
+                type="text"
+                id="admin-food-name"
+                placeholder="Example: Paneer Butter Masala"
+                required
+                minlength="2"
+                maxlength="150"
+            >
+        </div>
+
+        <div class="admin-form-group">
+            <label for="admin-food-description">Description</label>
+            <textarea
+                id="admin-food-description"
+                placeholder="Enter food description"
+            ></textarea>
+        </div>
+
+        <div class="admin-form-group">
+            <label for="admin-food-price">Price (₹)</label>
+            <input
+                type="number"
+                id="admin-food-price"
+                placeholder="Enter price"
+                min="0.01"
+                step="0.01"
+                required
+            >
+        </div>
+
+        <div class="admin-form-group">
+            <label for="admin-food-restaurant">Restaurant</label>
+            <select id="admin-food-restaurant" required>
+                <option value="">Select Restaurant</option>
+            </select>
+        </div>
+
+        <div class="admin-form-group">
+            <label for="admin-food-category">Category</label>
+            <select id="admin-food-category">
+                <option value="">Select Category</option>
+            </select>
+        </div>
+
+        <div class="admin-form-group">
+            <label for="admin-food-image">Food Image</label>
+            <input
+                type="file"
+                id="admin-food-image"
+                accept="image/jpeg,image/png,image/webp"
+            >
+        </div>
+
+        <div class="admin-form-group">
+            <label>
+                <input
+                    type="checkbox"
+                    id="admin-food-available"
+                    checked
+                >
+                Food Available
+            </label>
+        </div>
+
+        <div class="admin-food-actions">
+            <button type="submit" id="admin-food-submit">
+                Add Food
+            </button>
+
+            <button type="reset" id="admin-food-reset">
+                Clear Form
+            </button>
+        </div>
+
+        <p id="admin-food-message" role="status"></p>
+
+    </form>
+
+    <!-- Existing Food Items -->
+    <div class="admin-food-list">
+
+        <h3>Manage Existing Foods</h3>
+
+
+        <!-- =====================================
+         STEP 17.1: FOOD FILTER CONTROLS
+        ===================================== -->
+
+<div class="admin-food-filters">
+
+    <!-- Search Food -->
+    <div class="admin-filter-group">
+        <label for="admin-food-search">Search Food</label>
+        <input
+            type="text"
+            id="admin-food-search"
+            placeholder="Search by food name..."
+        >
+    </div>
+
+    <!-- Cuisine Filter
+    <div class="admin-filter-group">
+        <label for="admin-food-cuisine-filter">Cuisine</label>
+        <select id="admin-food-cuisine-filter">
+            <option value="">All Cuisines</option>
+            <option value="Indian">Burgers</option>
+            <option value="Chinese">Pizza</option>
+            <option value="Italian">Indian</option>
+            <option value="Mexican">Drinks</option>
+        </select>
+    </div> -->
+
+    <!-- Food Category Filter -->
+    <div class="admin-filter-group">
+        <label for="admin-food-category-filter">Food Type</label>
+        <select id="admin-food-category-filter">
+            <option value="">All Food Types</option>
+        </select>
+    </div>
+
+    <!-- Reset Filters -->
+    <button
+        type="button"
+        id="admin-food-clear-filters"
+    >
+        Clear Filters
+    </button>
+
+</div>
+
+        <div class="admin-food-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Food Name</th>
+                        <th>Price</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admin-food-table-body">
+                    <tr>
+                        <td colspan="5">Food items will appear here.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <h3>Total Customers</h3>
+            <p id="admin-total-customers">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Food Items</h3>
+            <p id="admin-total-foods">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Orders</h3>
+            <p id="admin-total-orders">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Restaurants</h3>
+            <p id="admin-total-restaurants">0</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Revenue</h3>
+            <p id="admin-total-revenue">₹0</p>
+        </div>
+
+    </div>
+     
+    <button
+        type="button"
+        id="refresh-admin-dashboard"
+        class="admin-refresh-btn">
+        Refresh Statistics
+   </button>
+
+
+   <!-- =====================================
+     STEP 14.5: ORDER STATUS SUMMARY
+        ===================================== -->
+
+<div class="admin-order-status-summary">
+
+    <h3>Order Status Overview</h3>
+
+    <div class="admin-status-summary-grid">
+
+        <div class="admin-status-summary-card">
+            <h4>Pending</h4>
+            <p id="admin-pending-orders">0</p>
+        </div>
+
+        <div class="admin-status-summary-card">
+            <h4>Confirmed</h4>
+            <p id="admin-confirmed-orders">0</p>
+        </div>
+
+        <div class="admin-status-summary-card">
+            <h4>Preparing</h4>
+            <p id="admin-preparing-orders">0</p>
+        </div>
+
+        <div class="admin-status-summary-card">
+            <h4>Out for Delivery</h4>
+            <p id="admin-out-for-delivery-orders">0</p>
+        </div>
+
+        <div class="admin-status-summary-card">
+            <h4>Delivered</h4>
+            <p id="admin-delivered-orders">0</p>
+        </div>
+
+        <div class="admin-status-summary-card">
+            <h4>Cancelled</h4>
+            <p id="admin-cancelled-orders">0</p>
+        </div>
+
+    </div>
+
+</div>
+
+    
+    <!-- STEP 13.13: RECENT ORDERS -->
+
+<div class="admin-recent-orders">
+
+    <h3>Recent Orders</h3>
+
+    <!-- STEP 14.6: ORDER STATUS FILTER -->
+    <div class="admin-order-filter">
+
+        <label for="admin-order-status-filter">
+            Filter Orders:
+        </label>
+
+        <select id="admin-order-status-filter">
+
+            <option value="all">All Orders</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="preparing">Preparing</option>
+            <option value="out_for_delivery">Out for Delivery</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+
+        </select>
+
+        
+
+        <!-- STEP 14.7: SEARCH ORDERS -->
+<input
+    type="text"
+    id="admin-order-search"
+    placeholder="Search by Order ID or Customer Name..."  >
+
+    </div>
+
+    <div class="admin-orders-table-wrapper">
+
+
+        <table class="admin-orders-table">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Manage</th>
+                </tr>
+            </thead>
+
+            <tbody id="admin-recent-orders-body">
+                <tr>
+                    <td colspan="6">No orders loaded yet.</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- STEP 14.8: ORDER PAGINATION -->
+<div id="admin-order-pagination" class="admin-order-pagination">
+
+    <button id="admin-order-prev" type="button">
+        Previous
+    </button>
+
+    <span id="admin-order-page-info">
+        Page 1
+    </span>
+
+    <button id="admin-order-next" type="button">
+        Next
+    </button>
+
+</div>
+
+     <!-- STEP 14.3: ORDER DETAILS MODAL -->
+
+<div id="admin-order-details-modal"
+     class="admin-order-details-modal"
+     hidden>
+
+    <div class="admin-order-details-content">
+
+        <div class="admin-order-details-header">
+            <h2>Order Details</h2>
+
+            <button
+                type="button"
+                id="close-order-details"
+                class="admin-order-details-close">
+                &times;
+            </button>
+        </div>
+
+        <div id="admin-order-details-body">
+
+            <p>Select an order to view its details.</p>
+
+        </div>
+
+    </div>
+
+</div>  
+
+    <p id="admin-dashboard-message" role="status"></p>
+
+</section>
+
+
+    <script src="./script.js" defer></script>
+     
+    
+</body>
+</html>
